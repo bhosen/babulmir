@@ -1,0 +1,6 @@
+{
+  "name": "Silk & Stitch",
+  "description": "A ladies tailoring atelier app for customers to browse bespoke dress designs, book fitting appointments, and track custom tailoring measurements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

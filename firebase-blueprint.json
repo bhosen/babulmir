@@ -1,0 +1,292 @@
+{
+  "entities": {
+    "SavedDesign": {
+      "title": "SavedDesign",
+      "description": "A ladies dress design saved and customized by a customer.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "designId": {
+          "type": "string",
+          "description": "Catalog dress design identifier."
+        },
+        "designTitle": {
+          "type": "string",
+          "description": "Display title of the dress design."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "EVENING_GOWNS",
+            "FESTIVE_ANARKALI",
+            "SAREE_BLOUSES",
+            "KURTIS_COORDS"
+          ],
+          "description": "Ladies dress category."
+        },
+        "fabricChoice": {
+          "type": "string",
+          "description": "Preferred fabric material."
+        },
+        "neckline": {
+          "type": "string",
+          "description": "Preferred neckline cut."
+        },
+        "sleeveStyle": {
+          "type": "string",
+          "description": "Preferred sleeve style."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional customer tailoring notes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "designId",
+        "designTitle",
+        "category",
+        "fabricChoice",
+        "neckline",
+        "sleeveStyle",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "A ladies tailoring fitting, measurement, stitching, or alteration appointment.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "appointmentType": {
+          "type": "string",
+          "enum": [
+            "NEW_STITCHING",
+            "MEASUREMENT",
+            "TRIAL_FITTING",
+            "ALTERATION"
+          ],
+          "description": "Type of tailoring appointment."
+        },
+        "designId": {
+          "type": "string",
+          "description": "Optional linked catalog dress design ID."
+        },
+        "designTitle": {
+          "type": "string",
+          "description": "Optional linked dress design title."
+        },
+        "customizationSummary": {
+          "type": "string",
+          "description": "Optional fabric, neckline, and sleeve summary."
+        },
+        "measurementProfileId": {
+          "type": "string",
+          "description": "Optional linked measurement profile ID."
+        },
+        "measurementProfileName": {
+          "type": "string",
+          "description": "Optional linked measurement profile name."
+        },
+        "scheduledDate": {
+          "type": "string",
+          "description": "ISO local date string (YYYY-MM-DD)."
+        },
+        "timeSlot": {
+          "type": "string",
+          "description": "Selected shop appointment time slot."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "CONFIRMED",
+            "IN_STITCHING",
+            "READY_FOR_TRIAL",
+            "COMPLETED",
+            "CANCELLED"
+          ],
+          "description": "Appointment status."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional fitting notes or special instructions."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "appointmentType",
+        "scheduledDate",
+        "timeSlot",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MeasurementProfile": {
+      "title": "MeasurementProfile",
+      "description": "A customer's ladies tailoring body measurement profile.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "profileName": {
+          "type": "string",
+          "description": "Name of this fit profile (e.g., My Regular Fit, Festive Blouse)."
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "INCHES",
+            "CM"
+          ],
+          "description": "Unit in which the stored values were entered."
+        },
+        "bust": {
+          "type": "number",
+          "description": "Bust circumference."
+        },
+        "underbust": {
+          "type": "number",
+          "description": "Underbust / empire waist circumference."
+        },
+        "waist": {
+          "type": "number",
+          "description": "Natural waist circumference."
+        },
+        "hip": {
+          "type": "number",
+          "description": "Full hip circumference."
+        },
+        "shoulder": {
+          "type": "number",
+          "description": "Shoulder width across back."
+        },
+        "armhole": {
+          "type": "number",
+          "description": "Armhole circumference."
+        },
+        "sleeveLength": {
+          "type": "number",
+          "description": "Desired sleeve length."
+        },
+        "bicep": {
+          "type": "number",
+          "description": "Upper arm / bicep circumference."
+        },
+        "blouseLength": {
+          "type": "number",
+          "description": "Saree blouse / bodice length."
+        },
+        "dressLength": {
+          "type": "number",
+          "description": "Full kurti, gown, or dress length."
+        },
+        "frontNeckDepth": {
+          "type": "number",
+          "description": "Front neckline depth."
+        },
+        "backNeckDepth": {
+          "type": "number",
+          "description": "Back neckline depth."
+        },
+        "inseam": {
+          "type": "number",
+          "description": "Salwar, palazzo, or trouser inseam length."
+        },
+        "fitPreference": {
+          "type": "string",
+          "enum": [
+            "SNUG",
+            "REGULAR",
+            "RELAXED"
+          ],
+          "description": "Preferred garment ease."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional fit and tailoring notes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "profileName",
+        "unit",
+        "bust",
+        "underbust",
+        "waist",
+        "hip",
+        "shoulder",
+        "armhole",
+        "sleeveLength",
+        "bicep",
+        "blouseLength",
+        "dressLength",
+        "frontNeckDepth",
+        "backNeckDepth",
+        "inseam",
+        "fitPreference",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/savedDesigns/{savedDesignId}": {
+      "schema": {
+        "$ref": "#/entities/SavedDesign"
+      },
+      "description": "Customer's saved and customized ladies dress designs."
+    },
+    "/users/{userId}/appointments/{appointmentId}": {
+      "schema": {
+        "$ref": "#/entities/Appointment"
+      },
+      "description": "Customer's ladies tailoring appointments."
+    },
+    "/users/{userId}/measurementProfiles/{profileId}": {
+      "schema": {
+        "$ref": "#/entities/MeasurementProfile"
+      },
+      "description": "Customer's ladies tailoring measurement profiles."
+    }
+  }
+}
